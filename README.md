@@ -26,6 +26,7 @@ Ardından tarayıcıda `http://localhost:8000/` adresini açın.
 - **Adım 6 — Süzgeç ve arama:** `#alan` açılır listesi ve `#arama` kutusu eklendi; `toLocaleLowerCase("tr")` ile Türkçe büyük/küçük harf duyarsız canlı filtreleme ve boş sonuç durumunda `bos` mesajı sağlandı.
 - **Adım 7 — Başvuracaklarım listesi ve `localStorage`:** Kartlara `.basvur` düğmesi, başlık yanına `#liste-sayisi` sayacı ve `#ilanlar` üzerinde tek olay delegasyonu eklendi; seçimler `localStorage` (`basvuracaklarim`) içinde sayı dizisi olarak güvenli (`try/catch` + `Array.isArray`) biçimde kalıcı kılındı.
 - **Adım 8 — ES Modüllerine bölme:** Veri çekme mantığı `veri.js` dosyasına (`ilanlariGetir`) taşındı, `app.js` bu modülü içe aktaracak şekilde güncellendi ve `index.html` içinde `<script type="module" src="app.js"></script>` bağlantısına geçildi.
+- **Adım 10 — Koyu obsidyen tema ve arayüz cilası:** Tamamen `--ton` CSS değişkeninden türeyen koyu obsidyen/grafit arayüz sistemi, yüksek kontrastlı tipografi, ayrık masaüstü başvuru düzeni ve satır içi SVG sekme simgesi uygulandı.
 
 ## Yapay Zekâ Kullanımı
 
