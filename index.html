@@ -22,6 +22,22 @@
   <main class="ana-icerik kap">
     <section id="ilanlar-bolumu" class="bolum" aria-labelledby="ilanlar-baslik">
       <h2 id="ilanlar-baslik">Staj ve İş İlanları</h2>
+      <div class="filtre-cubugu" role="search" aria-label="İlan süzgeci ve arama">
+        <div class="filtre-alani">
+          <label for="alan">Alan süzgeci</label>
+          <select id="alan" name="alan">
+            <option value="">Tüm alanlar</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+          </select>
+        </div>
+        <div class="filtre-alani filtre-arama">
+          <label for="arama">İlan veya firma ara</label>
+          <input id="arama" name="arama" type="search" placeholder="Pozisyon veya firma adı...">
+        </div>
+      </div>
       <p id="durum" role="status"></p>
       <ul id="ilanlar"></ul>
     </section>

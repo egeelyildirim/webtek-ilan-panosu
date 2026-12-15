@@ -162,6 +162,66 @@ a:hover {
   border-left: 3.5px solid var(--ana);
 }
 
+/* Süzgeç ve arama çubuğu */
+.filtre-cubugu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem 1.25rem;
+  margin-bottom: 1.35rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--yuzey);
+  border: 1px solid var(--kenar);
+  border-radius: var(--yaricap);
+  box-shadow: var(--golge);
+}
+
+.filtre-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.filtre-alani label {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--metin-ikincil);
+}
+
+.filtre-alani select,
+.filtre-alani input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.62rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--metin);
+  background-color: var(--zemin);
+  border: 1px solid var(--kenar);
+  border-radius: var(--yaricap-kucuk);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.filtre-alani select:hover,
+.filtre-alani input:hover {
+  border-color: var(--kenar-guclu);
+}
+
+.filtre-alani select:focus,
+.filtre-alani input:focus {
+  background-color: var(--yuzey);
+  border-color: var(--ana);
+  box-shadow: 0 0 0 3px hsl(var(--ton) 60% 35% / 0.16);
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .filtre-cubugu {
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
 /* Durum ve bildirim şeritleri */
 #durum,
 #basvuru-ileti {

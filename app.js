@@ -14,6 +14,8 @@ const TUR_ETIKETLERI = {
 
 const durumEl = document.getElementById("durum");
 const ilanlarEl = document.getElementById("ilanlar");
+const alanSecim = document.getElementById("alan");
+const aramaGiris = document.getElementById("arama");
 
 let ilanlar = [];
 
@@ -101,6 +103,23 @@ function ciz(liste) {
   durum("veri", `${liste.length} ilan gösteriliyor.`);
 }
 
+function filtrele() {
+  const secilenAlan = alanSecim ? alanSecim.value : "";
+  const aranan = aramaGiris ? aramaGiris.value.trim().toLocaleLowerCase("tr") : "";
+
+  const suzulmus = ilanlar.filter((ilan) => {
+    const alanUygun = !secilenAlan || ilan.alan === secilenAlan;
+    if (!alanUygun) return false;
+    if (!aranan) return true;
+
+    const pozisyon = ilan.pozisyon.toLocaleLowerCase("tr");
+    const firma = ilan.firma.toLocaleLowerCase("tr");
+    return pozisyon.includes(aranan) || firma.includes(aranan);
+  });
+
+  ciz(suzulmus);
+}
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor...");
   try {
@@ -109,10 +128,17 @@ async function baslat() {
       throw new Error(`HTTP ${yanit.status}`);
     }
     ilanlar = await yanit.json();
-    ciz(ilanlar);
+    filtrele();
   } catch (hata) {
     durum("hata", `İlanlar yüklenemedi (${hata.message}).`);
   }
+}
+
+if (alanSecim) {
+  alanSecim.addEventListener("change", filtrele);
+}
+if (aramaGiris) {
+  aramaGiris.addEventListener("input", filtrele);
 }
 
 baslat();
