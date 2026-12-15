@@ -1,4 +1,5 @@
 const ADRES = "ilanlar.json";
+const DEPO_ANAHTARI = "basvuracaklarim";
 
 const ALAN_ETIKETLERI = {
   "on-yuz": "Ön yüz",
@@ -16,8 +17,44 @@ const durumEl = document.getElementById("durum");
 const ilanlarEl = document.getElementById("ilanlar");
 const alanSecim = document.getElementById("alan");
 const aramaGiris = document.getElementById("arama");
+const listeSayisiEl = document.getElementById("liste-sayisi");
 
 let ilanlar = [];
+let basvuracaklarim = listeyiOku();
+
+function listeyiOku() {
+  try {
+    const ham = localStorage.getItem(DEPO_ANAHTARI);
+    if (!ham) return [];
+    const veri = JSON.parse(ham);
+    if (!Array.isArray(veri)) return [];
+    const temiz = veri
+      .map((deger) => Number(deger))
+      .filter((sayi) => Number.isFinite(sayi));
+    return [...new Set(temiz)];
+  } catch {
+    return [];
+  }
+}
+
+function listeyiKaydet(liste) {
+  try {
+    localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(liste));
+  } catch {
+    // Depolama kısıtlıysa sessizce yoksay
+  }
+}
+
+function sayaciGuncelle() {
+  if (!listeSayisiEl) return;
+  listeSayisiEl.textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+function dugmeDurumuAyarla(dugme, secili) {
+  dugme.textContent = secili ? "Listemden çıkar" : "Listeme ekle";
+  dugme.setAttribute("aria-pressed", String(secili));
+  dugme.classList.toggle("secili", secili);
+}
 
 function durum(tur, mesaj) {
   if (!durumEl) return;
@@ -82,7 +119,14 @@ function kart(ilan) {
   sonBasvuru.append(zaman);
 
   bilgi.append(sehir, sonBasvuru);
-  oge.append(ust, baslik, firma, aciklama, bilgi);
+
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  const listedeMi = basvuracaklarim.includes(Number(ilan.id));
+  dugmeDurumuAyarla(dugme, listedeMi);
+
+  oge.append(ust, baslik, firma, aciklama, bilgi, dugme);
   return oge;
 }
 
@@ -140,5 +184,29 @@ if (alanSecim) {
 if (aramaGiris) {
   aramaGiris.addEventListener("input", filtrele);
 }
+if (ilanlarEl) {
+  ilanlarEl.addEventListener("click", (event) => {
+    const dugme = event.target.closest("button.basvur");
+    if (!dugme || !ilanlarEl.contains(dugme)) return;
 
+    const kartEl = dugme.closest(".kart");
+    if (!kartEl) return;
+
+    const ilanId = Number(kartEl.dataset.id);
+    if (!Number.isFinite(ilanId)) return;
+
+    const listede = basvuracaklarim.includes(ilanId);
+    if (listede) {
+      basvuracaklarim = basvuracaklarim.filter((id) => id !== ilanId);
+    } else {
+      basvuracaklarim = [...basvuracaklarim, ilanId];
+    }
+
+    listeyiKaydet(basvuracaklarim);
+    dugmeDurumuAyarla(dugme, !listede);
+    sayaciGuncelle();
+  });
+}
+
+sayaciGuncelle();
 baslat();

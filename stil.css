@@ -151,6 +151,15 @@ a:hover {
   scroll-margin-top: 5.5rem;
 }
 
+.bolum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
 .bolum h2 {
   margin: 0 0 1.25rem;
   font-size: clamp(1.35rem, 1.15rem + 0.85vw, 1.75rem);
@@ -160,6 +169,23 @@ a:hover {
   color: var(--metin);
   padding-left: 0.85rem;
   border-left: 3.5px solid var(--ana);
+}
+
+.bolum-ust h2 {
+  margin-bottom: 0;
+}
+
+#liste-sayisi {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--ana-acik);
+  border: 1px solid var(--ana-yumusak);
+  color: var(--ana-koyu);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Süzgeç ve arama çubuğu */
@@ -361,6 +387,40 @@ a:hover {
 .kart-sehir {
   font-weight: 600;
   color: var(--metin);
+}
+
+.basvur {
+  appearance: none;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.62rem 1rem;
+  border-radius: var(--yaricap-kucuk);
+  border: 1px solid var(--ana);
+  background-color: transparent;
+  color: var(--ana-koyu);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.basvur:hover {
+  background-color: var(--ana-acik);
+  border-color: var(--ana-koyu);
+}
+
+.basvur[aria-pressed="true"],
+.basvur.secili {
+  background-color: var(--ana);
+  border-color: var(--ana);
+  color: hsl(var(--ton) 35% 98%);
+}
+
+.basvur[aria-pressed="true"]:hover,
+.basvur.secili:hover {
+  background-color: var(--ana-koyu);
+  border-color: var(--ana-koyu);
 }
 
 #basvuru-ileti[data-durum="basarili"] {
