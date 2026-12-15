@@ -186,6 +186,123 @@ a:hover {
   color: var(--ana-koyu);
 }
 
+/* Duyarlı ilan ızgarası (mobile-first) */
+#ilanlar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  #ilanlar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  #ilanlar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kart {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.35rem;
+  background-color: var(--yuzey);
+  border: 1px solid var(--kenar);
+  border-radius: var(--yaricap);
+  box-shadow: var(--golge);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kart:hover {
+  transform: translateY(-3px);
+  border-color: var(--ana-yumusak);
+  box-shadow: var(--golge-hover);
+}
+
+.kart-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rozet {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.rozet-staj {
+  background-color: var(--rozet-staj-zemin);
+  color: var(--rozet-staj-metin);
+  border: 1px solid var(--ana-yumusak);
+}
+
+.rozet-is {
+  background-color: var(--rozet-is-zemin);
+  color: var(--rozet-is-metin);
+}
+
+.rozet-alan {
+  background-color: var(--yuzey-ikincil);
+  color: var(--metin-ikincil);
+  border: 1px solid var(--kenar);
+}
+
+.kart-baslik {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--metin);
+}
+
+.kart-firma {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--ana-koyu);
+}
+
+.kart-aciklama {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--metin-ikincil);
+  flex: 1;
+}
+
+.kart-bilgi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--kenar);
+  font-size: 0.84rem;
+  color: var(--metin-ikincil);
+}
+
+.kart-sehir {
+  font-weight: 600;
+  color: var(--metin);
+}
+
 #basvuru-ileti[data-durum="basarili"] {
   margin-top: 1.15rem;
   margin-bottom: 0;
