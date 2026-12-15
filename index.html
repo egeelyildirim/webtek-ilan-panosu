@@ -2,9 +2,36 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SAÜ Kariyer · Staj ve İş İlanı Panosu</title>
 </head>
 <body>
-  <h1>SAÜ Kariyer · Staj ve İş İlanı Panosu</h1>
+  <header class="site-ust">
+    <div class="kap site-ust-ic">
+      <h1 class="site-baslik">SAÜ Kariyer · Staj ve İş İlanı Panosu</h1>
+      <nav class="site-gezinme" aria-label="Bölüm bağlantıları">
+        <a href="#ilanlar-bolumu">İlanlar</a>
+        <a href="#basvuru-bolumu">Başvuru</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ana-icerik kap">
+    <section id="ilanlar-bolumu" class="bolum" aria-labelledby="ilanlar-baslik">
+      <h2 id="ilanlar-baslik">Staj ve İş İlanları</h2>
+      <p id="durum" role="status"></p>
+      <ul id="ilanlar"></ul>
+    </section>
+
+    <section id="basvuru-bolumu" class="bolum" aria-labelledby="basvuru-baslik">
+      <h2 id="basvuru-baslik">Hızlı Başvuru Formu</h2>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kap site-alt-ic">
+      <p>Ege Çınar Elyıldırım · 2026</p>
+    </div>
+  </footer>
 </body>
 </html>
