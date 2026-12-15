@@ -34,6 +34,32 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  scrollbar-color: var(--kenar-parlak) var(--zemin-derin);
+  scrollbar-width: thin;
+}
+
+::selection {
+  background-color: hsl(var(--ton) 65% 45% / 0.34);
+  color: var(--metin);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--zemin-derin);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--kenar-parlak);
+  border-radius: 999px;
+  border: 2px solid var(--zemin-derin);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ana);
 }
 
 body {
@@ -276,15 +302,23 @@ a:hover {
   color: var(--metin-silik);
 }
 
-.filtre-alani select,
-.form-alani select {
+.filtre-alani input[type="search"]::-webkit-search-cancel-button {
   appearance: none;
-  padding-right: 2.4rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%239c9a92' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background-color: var(--kenar);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e8e6df' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 5l6 6M11 5l-6 6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 0.85rem center;
-  background-size: 0.9rem;
+  background-position: center;
+  background-size: 0.72rem;
   cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.filtre-alani input[type="search"]::-webkit-search-cancel-button:hover {
+  background-color: var(--ana);
+  transform: scale(1.06);
 }
 
 .filtre-alani select:hover,
@@ -656,6 +690,155 @@ a:hover {
   border-color: var(--hata-kenar);
 }
 
+/* Otomatik doldurma renk koruması */
+.filtre-alani input:-webkit-autofill,
+.form-alani input:-webkit-autofill,
+.form-alani select:-webkit-autofill,
+.filtre-alani input:-webkit-autofill:hover,
+.form-alani input:-webkit-autofill:hover,
+.filtre-alani input:-webkit-autofill:focus,
+.form-alani input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--zemin-derin) inset;
+  box-shadow: 0 0 0 1000px var(--zemin-derin) inset;
+  -webkit-text-fill-color: var(--metin);
+  caret-color: var(--ana-parlak);
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Açılır menü geri dönüş stilleri (#alan ve #ilgi-alani) */
+.filtre-alani select,
+.form-alani select {
+  appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%239c9a92' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filtre-alani select option,
+.form-alani select option {
+  background-color: hsl(var(--ton) 14% 10%);
+  color: var(--metin);
+}
+
+/* Modern CSS özelleştirilebilir select (base-select) */
+@supports (appearance: base-select) {
+  .filtre-alani select,
+  .form-alani select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  .filtre-alani select,
+  .form-alani select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-right: 0.9rem;
+    background-image: none;
+  }
+
+  .filtre-alani select:open,
+  .form-alani select:open {
+    background-color: var(--zemin);
+    border-color: var(--ana);
+    box-shadow: 0 0 0 3px var(--ana-parilti);
+  }
+
+  .filtre-alani select::picker-icon,
+  .form-alani select::picker-icon {
+    content: "";
+    width: 0.48rem;
+    height: 0.48rem;
+    margin-left: auto;
+    border-right: 1.75px solid var(--metin-ikincil);
+    border-bottom: 1.75px solid var(--metin-ikincil);
+    transform: rotate(45deg) translateY(-15%);
+    transition: transform 0.2s ease, border-color 0.18s ease;
+  }
+
+  .filtre-alani select:open::picker-icon,
+  .form-alani select:open::picker-icon {
+    border-color: var(--ana-parlak);
+    transform: rotate(-135deg) translateY(-10%);
+  }
+
+  ::picker(select) {
+    background-color: hsl(var(--ton) 14% 10%);
+    color: var(--metin);
+    border: 1px solid var(--kenar-parlak);
+    border-radius: var(--yaricap);
+    padding: 6px;
+    margin-block: 6px;
+    min-width: anchor-size(width);
+    box-shadow:
+      0 1px 0 hsl(var(--ton) 40% 90% / 0.06) inset,
+      0 18px 42px -12px hsl(0 0% 0% / 0.85),
+      0 0 0 1px hsl(var(--ton) 40% 30% / 0.18);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+    transition:
+      opacity 0.16s ease,
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.18s allow-discrete,
+      overlay 0.18s allow-discrete;
+  }
+
+  ::picker(select):popover-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    ::picker(select):popover-open {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+    }
+  }
+
+  .filtre-alani select option,
+  .form-alani select option {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.56rem 0.72rem;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    color: var(--metin-ikincil);
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .filtre-alani select option:hover,
+  .form-alani select option:hover,
+  .filtre-alani select option:focus-visible,
+  .form-alani select option:focus-visible {
+    background-color: hsl(var(--ton) 55% 45% / 0.16);
+    color: var(--metin);
+    outline: none;
+  }
+
+  .filtre-alani select option:checked,
+  .form-alani select option:checked {
+    background-color: hsl(var(--ton) 58% 42% / 0.22);
+    color: var(--ana-parlak);
+    font-weight: 600;
+  }
+
+  .filtre-alani select option::checkmark,
+  .form-alani select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--ana-parlak);
+  }
+}
+
 .form-onay {
   display: flex;
   align-items: flex-start;
@@ -667,12 +850,50 @@ a:hover {
 }
 
 .form-onay input[type="checkbox"] {
-  width: 1.08rem;
-  height: 1.08rem;
-  margin-top: 0.2rem;
-  accent-color: var(--ana);
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1.18rem;
+  height: 1.18rem;
+  margin: 0.15rem 0 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--kenar-parlak);
+  background-color: var(--zemin);
   flex-shrink: 0;
   cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+.form-onay input[type="checkbox"]::before {
+  content: "";
+  width: 0.66rem;
+  height: 0.66rem;
+  transform: scale(0);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: hsl(var(--ton) 20% 98%);
+  clip-path: polygon(14% 48%, 0 62%, 41% 100%, 100% 24%, 85% 11%, 40% 70%);
+}
+
+.form-onay input[type="checkbox"]:hover {
+  border-color: var(--ana);
+  background-color: var(--ana-iz);
+}
+
+.form-onay input[type="checkbox"]:checked {
+  background-color: var(--ana);
+  border-color: var(--ana-parlak);
+  box-shadow: 0 0 0 3px var(--ana-iz);
+}
+
+.form-onay input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+.form-onay input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--ana);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ana-parilti);
 }
 
 .form-onay label {
